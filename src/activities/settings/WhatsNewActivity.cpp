@@ -33,38 +33,38 @@ void WhatsNewActivity::onEnter() {
   const bool isVi = isViText();
 
   if (isVi) {
-    rowLabels_[0] = "1. +22 Game & App mới trên App Store (MIT)";
-    rowSubtitles_[0] = "Port từ Sticky Playground & PocketPlay: Castle Duel, Sticky Lotus, Blackjack...";
+    rowLabels_[0] = "1. Nút Tải tất cả trên App Store";
+    rowSubtitles_[0] = "Nút Tải tất cả ở đáy App Store, tải toàn bộ app/game chỉ với 1 chạm";
 
-    rowLabels_[1] = "2. Bộ tiện ích E-Ink, Học tập & Cảm biến";
-    rowSubtitles_[1] = "Handwriting Pad, Gia sư Hình học 21 bài, Sticky Lab, EDC Tools, SD Debugger";
+    rowLabels_[1] = "2. Bộ icon riêng không trùng cho mọi App & Game";
+    rowSubtitles_[1] = "50 icon đơn sắc mới cho Shelf & PocketPlay, hiện đầy đủ icon trên App Store";
 
-    rowLabels_[2] = "3. Công cụ đời sống & kết nối";
-    rowSubtitles_[2] = "RxNudge, Nhật ký Thai kỳ, InkSalah, Weather, Bus ETA, MicroNotes, Stream Deck";
+    rowLabels_[2] = "3. Nhiệt độ & độ ẩm SHT40 trong Quick Settings";
+    rowSubtitles_[2] = "Hiển thị trực tiếp thông số °C · % ở góc dưới bảng Quick Settings";
 
-    rowLabels_[3] = "4. Nút Adjust & Nhiệt độ/Độ ẩm SHT40 (v2.0.10)";
-    rowSubtitles_[3] = "Nút tùy biến nhanh trong Quick Settings & SHT40 trên Clock/Sleep";
+    rowLabels_[3] = "4. Đầy đủ 22 App & Game MIT mới (v2.0.11)";
+    rowSubtitles_[3] = "Castle Duel, Sticky Lotus, Handwriting Pad, Geometry Tutor, Weather, Bus ETA...";
 
-    rowLabels_[4] = "5. Ghi nhận bản quyền & mở App Store để tải";
-    rowSubtitles_[4] = "Đầy đủ credit trong THIRD-PARTY-NOTICES; cập nhật module qua Wi-Fi";
+    rowLabels_[4] = "5. Cập nhật module sau nâng cấp";
+    rowSubtitles_[4] = "Vào Home hoặc App Store bấm Tải tất cả để đồng bộ ứng dụng qua Wi-Fi";
 
     rowLabels_[5] = "Đóng & tiếp tục sử dụng";
     rowSubtitles_[5] = "Chạm hoặc bấm Confirm để vào trang chủ";
   } else {
-    rowLabels_[0] = "1. 22 New App Store Games & Apps (MIT)";
-    rowSubtitles_[0] = "Castle Duel, Sticky Lotus, Blackjack, Hanoi, Memory, Codebreaker, Hi-Lo, PocketBGG";
+    rowLabels_[0] = "1. Download All button in App Store";
+    rowSubtitles_[0] = "One-tap Download all button at the bottom for Games, Apps & Resources";
 
-    rowLabels_[1] = "2. Creative, Study & Workbench Tools";
-    rowSubtitles_[1] = "Handwriting Pad, Geometry Tutor (21 lessons), Sticky Lab, EDC Tools, SD Debugger";
+    rowLabels_[1] = "2. Unique icons across Shelf & App Store";
+    rowSubtitles_[1] = "50 bespoke 1-bit icons with zero duplicates and full App Store icon previews";
 
-    rowLabels_[2] = "3. Daily & Connected Utilities";
-    rowSubtitles_[2] = "RxNudge, Pregnancy Journal, InkSalah, Book of Answers, Weather, Bus ETA, MicroNotes";
+    rowLabels_[2] = "3. SHT40 climate readout in Quick Settings";
+    rowSubtitles_[2] = "Live temperature & humidity shown in Quick Settings footer";
 
-    rowLabels_[3] = "4. Quick Settings Adjust & SHT40 Display (v2.0.10)";
-    rowSubtitles_[3] = "Direct Customize button in Quick Settings & live °C/% on Clock/Sleep screens";
+    rowLabels_[3] = "4. Includes all 22 MIT Playground & PocketPlay ports";
+    rowSubtitles_[3] = "Castle Duel, Sticky Lotus, Handwriting Pad, Geometry Tutor, Weather, Bus ETA...";
 
-    rowLabels_[4] = "5. Full Open-Source Attribution";
-    rowSubtitles_[4] = "All upstream MIT projects credited; update modules via Home/App Store over Wi-Fi";
+    rowLabels_[4] = "5. Sync modules after OTA update";
+    rowSubtitles_[4] = "Open Home/App Store and tap Download all to fetch matching modules over Wi-Fi";
 
     rowLabels_[5] = "Done & continue";
     rowSubtitles_[5] = "Tap or press Confirm to enter Home screen";

@@ -39,7 +39,19 @@ class AppStoreActivity final : public UiTabListActivity {
  private:
   // Follow-up work chosen inside a popup callback. Deferred to loop() because a
   // popup cannot safely re-open itself from inside its own callback.
-  enum class PendingAction : uint8_t { None, Open, ConfirmDelete, Delete, WifiSetup, UpdateAll, Finish, Reinstall };
+  enum class PendingAction : uint8_t {
+    None,
+    Open,
+    ConfirmDelete,
+    Delete,
+    WifiSetup,
+    UpdateAll,
+    DownloadAll,
+    Finish,
+    Reinstall
+  };
+  enum class BatchKind : uint8_t { None, UpdateAll, DownloadAll };
+  static constexpr freeink::ui::ActionId ACTION_DOWNLOAD_ALL = ACTION_TAB_USER;
 
   // --- UiTabListActivity contract ---
   int listCount() const override { return static_cast<int>(rows_.size()); }
@@ -51,9 +63,15 @@ class AppStoreActivity final : public UiTabListActivity {
   void activateIndex(int index) override;
   void onTabAction(int index) override;
   void stepTab(int direction) override;
+  void navigateButtons() override;
   void drawChrome() override;
   bool handleButtons() override;
   bool handleCustomInput() override;
+
+  static void downloadAllActionTrampoline(const freeink::ui::ActionEvent& event, void* user);
+  void promptDownloadAll();
+  void startDownloadAll();
+  bool isBatchActive() const { return batchKind != BatchKind::None; }
 
   void rebuildRows();
   void selectCategory(StoreCategory category);
@@ -79,15 +97,20 @@ class AppStoreActivity final : public UiTabListActivity {
   std::string getInstalledPath(const StoreItem& item) const;
   const char* displayName(const StoreItem& item) const;
 
-  // Updater mode and the update-all queue.
+  // Updater / batch download mode and queue.
   bool updaterMode = false;
   bool exitViaShelf = true;
-  bool updating = false;
+  BatchKind batchKind = BatchKind::None;
   std::vector<int> updateQueue;
   int updateTotal = 0;
   int updateOk = 0;
   int updateFailed = 0;
   std::string updateAllLabel_;
+  int downloadAllCount_ = 0;
+  uint64_t downloadAllBytes_ = 0;
+  std::string downloadAllLabel_;
+  bool footerFocused_ = false;
+  freeink::ui::ButtonProps downloadAllBtn_{};
 
   StoreCategory currentCategory = StoreCategory::All;
   int selectedCatalogIndex = -1;

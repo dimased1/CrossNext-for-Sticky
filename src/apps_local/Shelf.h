@@ -233,4 +233,7 @@ void rememberRowIn(int index, int row);
 // Force rescan and repopulate of dynamic apps and games from SD card
 void refreshApps();
 
+// Unique 32x32 icon for any known built-in, shelf, dynamic module, or App Store entry.
+const freeink::Icon* iconForStoreItem(const char* id, const char* name, const char* filename);
+
 }  // namespace shelf

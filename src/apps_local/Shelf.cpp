@@ -30,6 +30,7 @@
 #include "pomodoro/PomodoroIcon.h"
 #include "quotes/QuotesActivity.h"
 #include "tools/ToolsActivity.h"
+#include "ui/AppCatalogIcons.h"
 #include "ui/ExtraIcons.h"
 #include "ui/ToyboxIcons.h"
 #include "ui/GameMenuIcons.h"
@@ -79,14 +80,14 @@ constexpr shelf::Item kGames[] = {
     {"WAVELENGTH", &icon_wavelength_32, &moduleNotInstalled},
     {"FOREHEAD", &icon_forehead_32, &moduleNotInstalled},
     {"INSIDER", &icon_insider_32, &moduleNotInstalled},
-    {"DICE", &icon_knucklebones_32, &moduleNotInstalled},
-    {"CASTLE DUEL", &navicons::Chess32, &moduleNotInstalled},
-    {"STICKY LOTUS", &navicons::Cards32, &moduleNotInstalled},
-    {"BLACKJACK", &navicons::Cards32, &moduleNotInstalled},
-    {"TOWER OF HANOI", &navicons::Apps32, &moduleNotInstalled},
-    {"MEMORY", &navicons::Cards32, &moduleNotInstalled},
-    {"CODEBREAKER", &navicons::Check32, &moduleNotInstalled},
-    {"HIGHER OR LOWER", &navicons::Cards32, &moduleNotInstalled},
+    {"DICE", &caticons::Dice32, &moduleNotInstalled},
+    {"CASTLE DUEL", &caticons::CastleDuel32, &moduleNotInstalled},
+    {"STICKY LOTUS", &caticons::StickyLotus32, &moduleNotInstalled},
+    {"BLACKJACK", &caticons::Blackjack32, &moduleNotInstalled},
+    {"TOWER OF HANOI", &caticons::Hanoi32, &moduleNotInstalled},
+    {"MEMORY", &caticons::Memory32, &moduleNotInstalled},
+    {"CODEBREAKER", &caticons::Codebreaker32, &moduleNotInstalled},
+    {"HIGHER OR LOWER", &caticons::HiLo32, &moduleNotInstalled},
 };
 // FORK CHANGE (v1.4.13): Voice Notes is hidden from the Apps shelf while its
 // recording/transcription path is being fixed. Its code stays in the tree;
@@ -110,7 +111,7 @@ constexpr shelf::Item kApps[] = {
     {"CALCULATOR", &navicons::Calculator32, &moduleNotInstalled},
     {"QUOTES", &navicons::Books32, &QuotesActivity::create},
     {"FLASHCARDS", &navicons::Cards32, &FlashcardsActivity::create},
-    {"WORDS", &navicons::Books32, &WordsActivity::create},
+    {"WORDS", &caticons::Words32, &WordsActivity::create},
     {"CALENDAR", &navicons::Calendar32, &ToolsActivity::calendar},
     {"CLOCK", &navicons::Clock32, &ToolsActivity::clock},
     {"COUNTER", &navicons::Counter32, &ToolsActivity::counter},
@@ -123,21 +124,57 @@ constexpr shelf::Item kApps[] = {
     {"XKCD", &icon_xkcd_32, &moduleNotInstalled},
     {"HACKER NEWS", &icon_hackernews_32, &moduleNotInstalled},
     {"WIKIPEDIA", &icon_wikipedia_32, &moduleNotInstalled},
-    {"POCKET BGG", &navicons::Books32, &moduleNotInstalled},
-    {"TOYBOX TOOLS", &navicons::Apps32, &moduleNotInstalled},
-    {"HANDWRITING PAD", &navicons::Note32, &moduleNotInstalled},
-    {"PREGNANCY JOURNAL", &navicons::BookOpen32, &moduleNotInstalled},
-    {"INKSALAH PRAYER", &navicons::Clock32, &moduleNotInstalled},
-    {"BOOK OF ANSWERS", &navicons::BookOpen32, &moduleNotInstalled},
-    {"RX NUDGE", &navicons::Timer32, &moduleNotInstalled},
-    {"GEOMETRY TUTOR", &navicons::Calculator32, &moduleNotInstalled},
-    {"SD DEBUGGER", &navicons::List32, &moduleNotInstalled},
-    {"EDC TOOLS", &navicons::Gear32, &moduleNotInstalled},
-    {"STICKY LAB", &navicons::Gear32, &moduleNotInstalled},
-    {"STICKY TIEMPO", &navicons::Clock32, &moduleNotInstalled},
-    {"BUS ETA", &navicons::Clock32, &moduleNotInstalled},
-    {"MICRONOTES", &navicons::Note32, &moduleNotInstalled},
-    {"STREAM DECK", &navicons::Apps32, &moduleNotInstalled},
+    {"POCKET BGG", &caticons::PocketBgg32, &moduleNotInstalled},
+    {"TOYBOX TOOLS", &caticons::ToyboxTools32, &moduleNotInstalled},
+    {"HANDWRITING PAD", &caticons::Handwriting32, &moduleNotInstalled},
+    {"PREGNANCY JOURNAL", &caticons::Pregnancy32, &moduleNotInstalled},
+    {"INKSALAH PRAYER", &caticons::Inksalah32, &moduleNotInstalled},
+    {"BOOK OF ANSWERS", &caticons::BookOfAnswers32, &moduleNotInstalled},
+    {"RX NUDGE", &caticons::RxNudge32, &moduleNotInstalled},
+    {"GEOMETRY TUTOR", &caticons::GeometryTutor32, &moduleNotInstalled},
+    {"SD DEBUGGER", &caticons::SdDebugger32, &moduleNotInstalled},
+    {"EDC TOOLS", &caticons::EdcTools32, &moduleNotInstalled},
+    {"STICKY LAB", &caticons::StickyLab32, &moduleNotInstalled},
+    {"STICKY TIEMPO", &caticons::Weather32, &moduleNotInstalled},
+    {"BUS ETA", &caticons::BusEta32, &moduleNotInstalled},
+    {"MICRONOTES", &caticons::MicroNotes32, &moduleNotInstalled},
+    {"STREAM DECK", &caticons::StreamDeck32, &moduleNotInstalled},
+};
+
+struct ExtraCatalogIcon {
+  const char* id;
+  const char* title;
+  const freeink::Icon* icon;
+};
+
+// Unique icons for dynamic PocketPlay games (/games/*.elf) and App Store resource packs.
+constexpr ExtraCatalogIcon kExtraCatalogIcons[] = {
+    {"tictactoe", "TIC-TAC-TOE", &caticons::TicTacToe32},
+    {"dungeon", "D&DIAGRAMS", &caticons::Dungeon32},
+    {"oneclue", "ONE CLUE", &caticons::OneClue32},
+    {"lightsout", "LIGHTS OUT", &caticons::LightsOut32},
+    {"suguru", "SUGURU", &caticons::Suguru32},
+    {"sokoban", "SOKOBAN", &caticons::Sokoban32},
+    {"queens", "QUEENS", &caticons::Queens32},
+    {"symboldice", "SYMBOL DICE", &caticons::SymbolDice32},
+    {"pegsolitaire", "PEG SOLITAIRE", &caticons::PegSolitaire32},
+    {"textadv", "TEXT ADVENTURES", &caticons::TextAdv32},
+    {"wordladder", "WORD LADDER", &caticons::WordLadder32},
+    {"diceroller", "DICE ROLLER", &caticons::DiceRoller32},
+    {"nonogram", "NONOGRAM", &caticons::Nonogram32},
+    {"kakuro", "KAKURO", &caticons::Kakuro32},
+    {"bingocaller", "BINGO CALLER", &caticons::BingoCaller32},
+    {"islandmaps", "ISLAND MAPS", &caticons::IslandMaps32},
+    {"thinkalike", "THINK ALIKE", &caticons::ThinkAlike32},
+    {"authoritytracker", "AUTHORITY TRACKER", &caticons::AuthorityTracker32},
+    {"gridgambit", "GRID GAMBIT", &caticons::GridGambit32},
+    {"chesspuzzles", "CHESS PUZZLES", &caticons::ChessPuzzles32},
+    {"polyominopanic", "POLYOMINO PANIC", &caticons::Polyomino32},
+    {"crowncrest", "CROWN & CREST", &caticons::CrownCrest32},
+    {"lastpiece", "LAST PIECE", &caticons::LastPiece32},
+    {"res-pet", "PET RESOURCES", &caticons::ResPet32},
+    {"res-quest", "READING QUEST RESOURCES", &caticons::ResQuest32},
+    {"res-intercept", "THE INTERCEPT RESOURCES", &caticons::ResIntercept32},
 };
 
 // The two rows Home grows, in reading order. Titles are Title Case because
@@ -160,8 +197,32 @@ constexpr bool everyItemHasAnIcon() {
       if (folder.items[i].icon == nullptr) return false;
     }
   }
+  for (const auto& extra : kExtraCatalogIcons) {
+    if (extra.icon == nullptr) return false;
+  }
   return true;
 }
+
+constexpr bool allIconsAreUnique() {
+  const freeink::Icon* seen[160]{};
+  size_t count = 0;
+  for (const auto& folder : kFolders) {
+    for (int i = 0; i < folder.count; ++i) {
+      for (size_t k = 0; k < count; ++k) {
+        if (seen[k] == folder.items[i].icon) return false;
+      }
+      seen[count++] = folder.items[i].icon;
+    }
+  }
+  for (const auto& extra : kExtraCatalogIcons) {
+    for (size_t k = 0; k < count; ++k) {
+      if (seen[k] == extra.icon) return false;
+    }
+    seen[count++] = extra.icon;
+  }
+  return true;
+}
+
 constexpr bool everyItemHasFontKey() {
   for (const auto& folder : kFolders)
     for (int n = 0; n < folder.count; ++n)
@@ -170,6 +231,7 @@ constexpr bool everyItemHasFontKey() {
 }
 static_assert(everyItemHasFontKey(), "Add a stable interface font key for every shelf item");
 static_assert(everyItemHasAnIcon(), "every shelf item needs an icon; see tools_local/toybox/icons.txt");
+static_assert(allIconsAreUnique(), "duplicate icon detected across games, apps, or catalog extras");
 
 constexpr bool everyFolderHasAMark() {
   for (const auto& folder : kFolders) {
@@ -591,7 +653,51 @@ std::unique_ptr<Activity> launchDynamicApp(GfxRenderer& renderer, MappedInputMan
   }
 }
 
-void scanDirectoryForApps(const char* dirPath, std::vector<shelf::Item>& list, const freeink::Icon* icon) {
+bool keyEquals(const char* a, const char* b) {
+  if (!a || !b) return false;
+  auto nextChar = [](const char*& p) -> char {
+    while (*p) {
+      unsigned char c = static_cast<unsigned char>(*p);
+      if (c >= 'a' && c <= 'z') c = static_cast<unsigned char>(c - 'a' + 'A');
+      if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
+        ++p;
+        return static_cast<char>(c);
+      }
+      ++p;
+    }
+    return '\0';
+  };
+  while (true) {
+    const char ca = nextChar(a);
+    const char cb = nextChar(b);
+    if (ca != cb) return false;
+    if (ca == '\0') return true;
+  }
+}
+
+std::string stripModuleExt(const char* filename) {
+  if (!filename || !*filename) return {};
+  std::string s(filename);
+  const size_t dot = s.rfind('.');
+  if (dot != std::string::npos) s.resize(dot);
+  return s;
+}
+
+const freeink::Icon* findCatalogIcon(const char* key) {
+  if (!key || !*key) return nullptr;
+  for (const auto& item : kGames) {
+    if (keyEquals(key, item.title)) return item.icon;
+  }
+  for (const auto& item : kApps) {
+    if (keyEquals(key, item.title)) return item.icon;
+  }
+  for (const auto& extra : kExtraCatalogIcons) {
+    if (keyEquals(key, extra.id) || keyEquals(key, extra.title)) return extra.icon;
+  }
+  return nullptr;
+}
+
+void scanDirectoryForApps(const char* dirPath, std::vector<shelf::Item>& list, const freeink::Icon* fallbackIcon) {
   if (!Storage.exists(dirPath)) return;
   std::vector<String> files = Storage.listFiles(dirPath, 50);
   for (const auto& file : files) {
@@ -608,10 +714,7 @@ void scanDirectoryForApps(const char* dirPath, std::vector<shelf::Item>& list, c
 
       bool exists = false;
       for (auto& item : list) {
-        // "CONNECT FOUR" ships as connectfour.elf: compare without spaces.
-        std::string bare = item.title;
-        bare.erase(std::remove(bare.begin(), bare.end(), ' '), bare.end());
-        if (title == item.title || title == bare) {
+        if (keyEquals(title.c_str(), item.title)) {
           exists = true;
           s_dynamicPaths[item.title] = fullPath;
           item.create = &launchDynamicApp;
@@ -624,7 +727,8 @@ void scanDirectoryForApps(const char* dirPath, std::vector<shelf::Item>& list, c
       const char* stableTitle = s_dynamicTitles.back().c_str();
       s_dynamicPaths[stableTitle] = fullPath;
 
-      list.push_back(shelf::Item{stableTitle, icon, &launchDynamicApp});
+      const freeink::Icon* itemIcon = findCatalogIcon(title.c_str());
+      list.push_back(shelf::Item{stableTitle, itemIcon ? itemIcon : fallbackIcon, &launchDynamicApp});
     }
   }
 }
@@ -636,10 +740,10 @@ void ensureFoldersPopulated() {
 
 #if defined(ARDUINO_ARCH_ESP32) || defined(SIMULATOR)
   if (Storage.ready()) {
-    scanDirectoryForApps("/games", s_games, &icon_chess_32);
-    scanDirectoryForApps("/sdcard/games", s_games, &icon_chess_32);
-    scanDirectoryForApps("/apps", s_apps, &icon_calculator_32);
-    scanDirectoryForApps("/sdcard/apps", s_apps, &icon_calculator_32);
+    scanDirectoryForApps("/games", s_games, &navicons::Games32);
+    scanDirectoryForApps("/sdcard/games", s_games, &navicons::Games32);
+    scanDirectoryForApps("/apps", s_apps, &navicons::Apps32);
+    scanDirectoryForApps("/sdcard/apps", s_apps, &navicons::Apps32);
   }
 #endif
 
@@ -917,6 +1021,13 @@ void rememberRowIn(const int index, const int row) {
     return;
   }
   saveIfChanged(index, item);
+}
+
+const freeink::Icon* iconForStoreItem(const char* id, const char* name, const char* filename) {
+  if (const freeink::Icon* icon = findCatalogIcon(name)) return icon;
+  if (const freeink::Icon* icon = findCatalogIcon(id)) return icon;
+  const std::string stem = stripModuleExt(filename);
+  return findCatalogIcon(stem.c_str());
 }
 
 }  // namespace shelf
