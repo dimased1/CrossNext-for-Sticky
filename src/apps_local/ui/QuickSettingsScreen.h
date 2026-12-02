@@ -204,6 +204,8 @@ struct Model {
   uint8_t extraCount = 0;
   CustomTile appShortcuts[kAppShortcutCount]{};
   bool keySoundOn = false, tiltOn = false, wifiActive = false, plugins = false;
+  // "24.5°C · 62%" from the on-board climate sensor; empty = no sensor/reading.
+  char climate[24] = "";
   int tileRows() const { return !touch ? 0 : (1 + (extraCount + 3) / 4); }
 };
 struct Work {
@@ -288,6 +290,15 @@ inline Layout layoutForRows(const fui::DeviceContext& device, bool light, bool t
 inline Layout layout(const fui::DeviceContext& device, bool light, bool temperature, bool touch,
                      bool bluetooth = false, bool extraRow = false) {
   return layoutForRows(device, light, temperature, touch, bluetooth, extraRow ? 2 : 1);
+}
+// The footer band along the sheet's bottom edge: close chevron in the middle,
+// Customize at the right, the climate reading in the bottom-left corner.
+inline int footerY(const Layout& g) { return g.bottom - (chrome::lightHeader ? 44 : 50); }
+inline int footerHeight() { return chrome::lightHeader ? 44 : 46; }
+// Left of the close button (centred, 96 wide), so the reading never covers it.
+inline fui::Rect climateRect(const Layout& g, int screenWidth) {
+  const int right = screenWidth / 2 - 48 - 8;
+  return fui::makeRect(g.header.x, footerY(g), std::max(0, right - int(g.header.x)), footerHeight());
 }
 template <typename Screen>
 void button(Screen& screen, Work& work, fui::Rect rect, const char* label, fui::ActionId action, int value = 0) {
@@ -528,9 +539,13 @@ void build(Screen& screen, const Model& model, Work& work) {
   work.button.value = -1;
   work.button.minTouchSize = 0;
   const int x = screen.device().width / 2, y = g.bottom - (chrome::lightHeader ? 22 : 28);
-  const int footerY = g.bottom - (chrome::lightHeader ? 44 : 50);
-  const int footerH = chrome::lightHeader ? 44 : 46;
+  const int footerY = quickui::footerY(g);
+  const int footerH = footerHeight();
   screen.button(work.button, fui::makeRect(x - 48, footerY, 96, footerH));
+  if (model.climate[0]) {
+    pixelui::text(screen.target(), climateRect(g, screen.device().width), model.climate,
+                  chrome::lightHeader ? 0 : pixelui::kSmall);
+  }
   const auto ink = fui::Paint::solid(fui::Color::Black);
   if (chrome::lightHeader)
     screen.target().fill(fui::makeRect(x - 28, y - 2, 56, 4), ink, 2);

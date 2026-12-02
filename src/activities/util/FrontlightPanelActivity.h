@@ -42,6 +42,13 @@ class FrontlightPanelActivity final : public Activity, private UiAppHost {
   int panelBottom = 0;
   int lastTouchX = -1, lastTouchY = -1;
   bool backdropPainted = false;
+  // Climate sensor reading for the footer's bottom-left corner. Read on the
+  // main task (onEnter/loop, it owns the I2C bus) every kClimateIntervalMs;
+  // render() only copies the formatted text into the model.
+  static constexpr unsigned long kClimateIntervalMs = 30000;
+  char climateText[24] = "";
+  unsigned long lastClimateRead = 0;
+  bool readClimate(bool force);
 
   // Quick-setting tiles, in grid order (2 columns): night mode, refresh,
   // orientation, Wi-Fi. Fixed set — shown on touch boards, absent elsewhere.

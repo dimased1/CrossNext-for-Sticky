@@ -39,6 +39,7 @@ inline fui::Rect dirtyRegion(const Model& before, const Model& after, const Layo
       std::memcmp(before.extraShortcuts, after.extraShortcuts, sizeof(before.extraShortcuts)) ||
       std::memcmp(before.appShortcuts, after.appShortcuts, sizeof(before.appShortcuts)))
     add(layout.tiles);
+  if (std::strcmp(before.climate, after.climate)) add(climateRect(layout, width));
   // Unchanged model can still carry a pressed/released interaction style.
   return dirty.empty() ? fui::makeRect(0, 0, width, layout.bottom) : dirty;
 }

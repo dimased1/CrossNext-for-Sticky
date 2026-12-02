@@ -7,6 +7,7 @@
 #include <GfxRenderer.h>
 #include <HalBuzzer.h>
 #include <HalClock.h>
+#include <HalEnvironmentSensor.h>
 #include <HalFrontlight.h>
 #include <HalGPIO.h>
 #include <HalTiltSensor.h>
@@ -16,7 +17,9 @@
 #include <esp_mac.h>
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <ctime>
 #include <iterator>
 
@@ -78,6 +81,8 @@ void FrontlightPanelActivity::onEnter() {
   bluetoothState = bluetoothui::current(SETTINGS.ble);
   wifiConnected = WiFi.status() == WL_CONNECTED;
   wifiActive = wifiConnected || WiFi.getMode() != WIFI_MODE_NULL;
+  // Before the first frame, so the corner is filled on open.
+  readClimate(true);
 
   resetUi();
   app.on(ACTION_BRIGHTNESS, &FrontlightPanelActivity::onBrightnessEvent, this);
@@ -544,6 +549,22 @@ void FrontlightPanelActivity::toggleWifi() {
   requestUpdate();
 }
 
+bool FrontlightPanelActivity::readClimate(const bool force) {
+  const unsigned long now = millis();
+  if (!force && now - lastClimateRead < kClimateIntervalMs) return false;
+  lastClimateRead = now;
+  HalEnvironmentSensor::Reading reading;
+  // A failed read keeps the last good value; only the first one leaves it empty.
+  if (!halEnvironmentSensor.read(reading)) return false;
+  char next[sizeof(climateText)];
+  std::snprintf(next, sizeof(next), "%.1f\xC2\xB0" "C \xC2\xB7 %d%%", static_cast<double>(reading.tempC),
+                static_cast<int>(std::lround(reading.humidityPct)));
+  if (!std::strcmp(next, climateText)) return false;
+  RenderLock lock;
+  std::memcpy(climateText, next, sizeof(climateText));
+  return true;
+}
+
 bool FrontlightPanelActivity::handleHomeGesture() {
   close();
   return true;
@@ -637,6 +658,7 @@ void FrontlightPanelActivity::loop() {
       requestUpdate();
     }
   }
+  if (!touch.snap.touchHeld && readClimate(false)) requestUpdate();
 
   if (mappedInput.wasReleased(MappedInputManager::Button::Back)) {
     close();
@@ -709,6 +731,7 @@ void FrontlightPanelActivity::preparePanelModel() {
   model.touchOn = !mappedInput.isTouchscreenLocked();
   model.lightOn = lightOn;
   model.shadeBackdrop = !backdropPainted;
+  std::memcpy(model.climate, climateText, sizeof(model.climate));
 }
 
 void FrontlightPanelActivity::buildPanelScreen(UiScreen& screen) {
